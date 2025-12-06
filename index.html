@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MamaMia — Fresh & Fast Delivery</title>
+
+  <!-- Tailwind CDN (for quick prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7f2',
+              100: '#ffe6d9',
+              300: '#ffbfa0',
+              500: '#ff6b35',
+              700: '#e04f25'
+            }
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'Segoe UI', 'Roboto']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* small custom styles to complement Tailwind */
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+    /* subtle backdrop for header */
+    .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(6px); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-slate-100">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 glass border-b border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-yellow-300 flex items-center justify-center font-extrabold text-slate-900">MM</div>
+        <div>
+          <div class="font-extrabold">MamaMia</div>
+          <div class="text-xs text-slate-400 -mt-0.5">Local • Fresh • Delivered</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="#menu" class="hover:text-white">Menu</a>
+        <a href="#how" class="hover:text-white">How it works</a>
+        <a href="#reviews" class="hover:text-white">Reviews</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 text-xs">Open • 11:00 - 22:00</div>
+        <button id="openOrder" class="bg-brand-500 hover:bg-brand-700 px-4 py-2 rounded-lg font-semibold text-slate-900">Order</button>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-white/3">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (mobile-first) -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div>
+        <div class="inline-flex items-center px-3 py-1 rounded-full text-xs bg-white/5 text-yellow-300 mb-4">Free delivery over KSh 800</div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">Hot, home-style meals — delivered fast.</h1>
+        <p class="mt-4 text-slate-300">MamaMia prepares every dish with love and locally sourced ingredients. Order for lunch or dinner — track your driver in real time.</p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="heroOrder" class="bg-brand-500 hover:bg-brand-700 px-4 py-2 rounded-lg text-slate-900 font-semibold">Order Now</button>
+          <a href="#menu" class="px-4 py-2 rounded-lg bg-white/5">See menu</a>
+        </div>
+
+        <div class="mt-6 flex gap-3 flex-wrap text-xs">
+          <div class="px-3 py-2 rounded-full bg-white/3">🚚 Fast Delivery</div>
+          <div class="px-3 py-2 rounded-full bg-white/3">🥗 Fresh Ingredients</div>
+          <div class="px-3 py-2 rounded-full bg-white/3">💳 MPesa & Card</div>
+        </div>
+
+        <!-- How it works small -->
+        <div id="how" class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white/3 p-4 rounded-lg">
+            <div class="font-semibold">1. Choose</div>
+            <div class="text-sm text-slate-300 mt-1">Pick from our curated menu.</div>
+          </div>
+          <div class="bg-white/3 p-4 rounded-lg">
+            <div class="font-semibold">2. Pay</div>
+            <div class="text-sm text-slate-300 mt-1">M-Pesa, Card, or cash on delivery.</div>
+          </div>
+          <div class="bg-white/3 p-4 rounded-lg">
+            <div class="font-semibold">3. Enjoy</div>
+            <div class="text-sm text-slate-300 mt-1">Track & receive your meal hot.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HERO IMAGE + Today's special card -->
+      <aside class="relative">
+        <!-- Replaced Unsplash placeholders with curated image links -->
+        <div class="rounded-xl overflow-hidden shadow-lg">
+          <img src="https://images.unsplash.com/photo-1604908177522-7f3e7f9b5b3e?auto=format&fit=crop&w=1400&q=80" alt="bowl" class="w-full h-64 sm:h-80 object-cover">
+        </div>
+
+        <div class="-mt-12 sm:-mt-16 p-4 bg-gradient-to-r from-white/5 to-transparent rounded-xl shadow-xl">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-bold">Today's special</div>
+              <div class="text-sm text-slate-300">Grilled chicken bowl — honey lemon dressing</div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-extrabold text-brand-500">KSh 750</div>
+              <div class="text-xs text-slate-400">30-40 min</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="mt-12">
+      <h2 class="text-2xl font-bold">Popular Items</h2>
+      <p class="text-sm text-slate-300 mt-2">Handpicked favourites — perfect for sharing or solo.</p>
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Menu Card 1 -->
+        <article class="bg-slate-900 border border-white/5 rounded-xl overflow-hidden shadow-md">
+          <img class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80" alt="pasta">
+          <div class="p-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="font-semibold">Creamy Pesto Pasta</div>
+                <div class="text-sm text-slate-400">Parmesan, basil & toasted pine nuts</div>
+              </div>
+              <div class="font-extrabold text-brand-500">KSh 620</div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="flex-1 px-3 py-2 rounded-lg bg-white/5">Details</button>
+              <button class="add-btn bg-brand-500 px-3 py-2 rounded-lg font-semibold text-slate-900" data-name="Creamy Pesto Pasta" data-price="620">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Menu Card 2 -->
+        <article class="bg-slate-900 border border-white/5 rounded-xl overflow-hidden shadow-md">
+          <img class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="burger">
+          <div class="p-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="font-semibold">Beef Smash Burger</div>
+                <div class="text-sm text-slate-400">Double patty, cheddar, special sauce</div>
+              </div>
+              <div class="font-extrabold text-brand-500">KSh 850</div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="flex-1 px-3 py-2 rounded-lg bg-white/5">Details</button>
+              <button class="add-btn bg-brand-500 px-3 py-2 rounded-lg font-semibold text-slate-900" data-name="Beef Smash Burger" data-price="850">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Menu Card 3 -->
+        <article class="bg-slate-900 border border-white/5 rounded-xl overflow-hidden shadow-md">
+          <img class="w-full h-44 object-cover" src="https://images.unsplash.com/photo-1543349684-0f0b7c8f8b7c?auto=format&fit=crop&w=1200&q=80" alt="salad">
+          <div class="p-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="font-semibold">Quinoa & Avocado Salad</div>
+                <div class="text-sm text-slate-400">Citrus vinaigrette & toasted seeds</div>
+              </div>
+              <div class="font-extrabold text-brand-500">KSh 560</div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="flex-1 px-3 py-2 rounded-lg bg-white/5">Details</button>
+              <button class="add-btn bg-brand-500 px-3 py-2 rounded-lg font-semibold text-slate-900" data-name="Quinoa & Avocado Salad" data-price="560">Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="mt-12">
+      <h3 class="text-xl font-bold">What our customers say</h3>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white/3 p-4 rounded-lg">"Food was hot, driver friendly. Best lunch in town." <div class="mt-2 font-semibold">— Asha M.</div></div>
+        <div class="bg-white/3 p-4 rounded-lg">"I order weekly — never disappointed." <div class="mt-2 font-semibold">— Daniel K.</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact" class="mt-12 border-t border-white/5 pt-6 pb-12 text-sm text-slate-400">
+      <div class="flex flex-col sm:flex-row sm:justify-between gap-6">
+        <div>
+          <div class="font-extrabold text-white">MamaMia</div>
+          <div class="mt-1">Delivering warmth to your door. Open daily 11:00 — 22:00</div>
+        </div>
+        <div>
+          <div class="font-semibold">Contact</div>
+          <div class="mt-1">Phone: 071-xxx-xxxx<br>Email: hello@mamamia.example</div>
+        </div>
+        <div>
+          <div class="font-semibold">Follow</div>
+          <div class="mt-1">Instagram • Facebook • Twitter</div>
+        </div>
+      </div>
+
+      <div class="mt-6 text-xs text-slate-500">© MamaMia — 2025</div>
+    </footer>
+
+  </main>
+
+  <!-- Floating order button -->
+  <button id="floatOrder" class="fixed right-6 bottom-6 bg-brand-500 hover:bg-brand-700 px-4 py-3 rounded-full font-bold text-slate-900 shadow-2xl">🚚 Order</button>
+
+  <!-- ORDER MODAL (simulated M-Pesa / Card flow) -->
+  <div id="orderModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50">
+    <div class="bg-slate-900 rounded-xl max-w-xl w-full p-6 mx-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="font-bold text-lg">Checkout</div>
+          <div class="text-sm text-slate-400">Review your order and choose payment method.</div>
+        </div>
+        <button id="closeModal" class="text-slate-400">✕</button>
+      </div>
+
+      <!-- Order summary -->
+      <div id="orderSummary" class="mt-4 bg-white/2 rounded-lg p-4 text-sm">
+        <div class="text-slate-300">Your cart is empty — add items from the menu.</div>
+      </div>
+
+      <!-- Payment -->
+      <div class="mt-4">
+        <div class="font-semibold">Payment method</div>
+        <div class="mt-2 flex gap-2">
+          <label class="flex-1 bg-white/5 p-3 rounded-lg text-sm cursor-pointer">
+            <input type="radio" name="pay" value="mpesa" checked class="mr-2">M-Pesa
+          </label>
+          <label class="flex-1 bg-white/5 p-3 rounded-lg text-sm cursor-pointer">
+            <input type="radio" name="pay" value="card" class="mr-2">Card (Stripe simulation)
+          </label>
+        </div>
+
+        <div id="mpesaForm" class="mt-4">
+          <label class="text-xs text-slate-300">Phone number (07...)</label>
+          <input id="mpesaPhone" class="w-full mt-1 p-2 rounded-lg bg-white/5 text-slate-100" placeholder="0712345678">
+        </div>
+
+        <div id="cardForm" class="mt-4 hidden">
+          <label class="text-xs text-slate-300">Card number</label>
+          <input id="cardNumber" class="w-full mt-1 p-2 rounded-lg bg-white/5 text-slate-100" placeholder="4242 4242 4242 4242">
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <input id="cardExp" placeholder="MM/YY" class="p-2 rounded-lg bg-white/5 text-slate-100">
+            <input id="cardCvc" placeholder="CVC" class="p-2 rounded-lg bg-white/5 text-slate-100">
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-end gap-3">
+          <button id="confirmOrder" class="bg-brand-500 px-4 py-2 rounded-lg font-semibold text-slate-900">Confirm & Pay</button>
+        </div>
+
+        <div id="orderMessage" class="mt-3 text-sm text-slate-300"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Simple cart logic
+    const cart = [];
+    const orderSummary = document.getElementById('orderSummary');
+    const orderModal = document.getElementById('orderModal');
+    const floatOrder = document.getElementById('floatOrder');
+    const openOrder = document.getElementById('openOrder');
+    const heroOrder = document.getElementById('heroOrder');
+    const closeModal = document.getElementById('closeModal');
+    const confirmOrder = document.getElementById('confirmOrder');
+    const orderMessage = document.getElementById('orderMessage');
+
+    function renderCart(){
+      if(cart.length === 0){
+        orderSummary.innerHTML = '<div class="text-slate-300">Your cart is empty — add items from the menu.</div>';
+        return;
+      }
+      let html = '<div class="space-y-2">';
+      let total = 0;
+      cart.forEach((it, idx)=>{
+        total += Number(it.price);
+        html += '<div class="flex justify-between items-center text-sm"><div><div class="font-semibold">' + it.name + '</div><div class="text-xs text-slate-400">Qty: ' + it.qty + '</div></div><div class="font-extrabold text-brand-500">KSh ' + it.price + '</div></div>';
+      });
+      html += '<div class="mt-3 border-t border-white/5 pt-3 flex justify-between font-bold">Total <div>KSh ' + total + '</div></div>';
+      html += '</div>';
+      orderSummary.innerHTML = html;
+    }
+
+    // Add buttons
+    document.querySelectorAll('.add-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const name = btn.dataset.name;
+        const price = btn.dataset.price;
+        // naive: push one item
+        cart.push({name,price,qty:1});
+        renderCart();
+        // open modal
+        showModal();
+      });
+    });
+
+    function showModal(){
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      renderCart();
+    }
+    function hideModal(){
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      orderMessage.innerText = '';
+    }
+
+    floatOrder.addEventListener('click', ()=>{ if(cart.length===0){ alert('Your cart is empty — add items first.'); } else showModal(); });
+    openOrder.addEventListener('click', ()=> showModal());
+    heroOrder.addEventListener('click', ()=> showModal());
+    closeModal.addEventListener('click', hideModal);
+
+    // Payment method toggle
+    document.querySelectorAll('input[name="pay"]').forEach(radio=>{
+      radio.addEventListener('change', (e)=>{
+        const val = e.target.value;
+        document.getElementById('mpesaForm').classList.toggle('hidden', val !== 'mpesa');
+        document.getElementById('cardForm').classList.toggle('hidden', val !== 'card');
+      });
+    });
+
+    // Simulate payment processing
+    confirmOrder.addEventListener('click', ()=>{
+      if(cart.length === 0){ orderMessage.innerText = 'Cart is empty'; return; }
+      const payment = document.querySelector('input[name="pay"]:checked').value;
+      if(payment === 'mpesa'){
+        const phone = document.getElementById('mpesaPhone').value.trim();
+        if(!/^07\\d{8}$/.test(phone)) { orderMessage.innerText = 'Enter a valid M-Pesa phone number (07xxxxxxxx).'; return; }
+        orderMessage.innerText = 'Sending M-Pesa request...';
+        // simulate async callback
+        setTimeout(()=>{ orderMessage.innerText = 'Payment confirmed via M-Pesa. Order received! Driver on the way.'; cart.length = 0; renderCart(); }, 1500);
+      } else {
+        const card = document.getElementById('cardNumber').value.replace(/\\s/g,'');
+        if(card.length < 12){ orderMessage.innerText = 'Enter a valid card number (simulation).'; return; }
+        orderMessage.innerText = 'Processing card payment...';
+        setTimeout(()=>{ orderMessage.innerText = 'Payment successful (Stripe simulated). Order received!'; cart.length = 0; renderCart(); }, 1500);
+      }
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', ()=>{
+      const nav = document.querySelector('nav');
+      if(nav.classList.contains('hidden')) nav.classList.remove('hidden'); else nav.classList.add('hidden');
+    });
+
+    // quick open via URL hash
+    if(location.hash === '#order') showModal();
+
+  </script>
+
+  <!-- Notes for you:
+    - Colors, fonts, and copy customized to "MamaMia" brand.
+    - Unsplash images replaced with direct image links for hero/menu.
+    - Mobile-first, Tailwind-based layout.
+    - Modal checkout simulates M-Pesa and Card (Stripe) flows — NO real payments.
+    - If you want a React + Tailwind component version next, tell me and I'll convert this to a single-file React component.
+  -->
+
+</body>
+</html>
